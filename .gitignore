@@ -1,0 +1,22 @@
+# Dependency directories
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Local env files
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Database files
+*.db
+backend/journal.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+dist/
+frontend/dist/
