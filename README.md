@@ -1,34 +1,89 @@
-# AI-Assisted Journal System (ArvyaX)
+# AI-Assisted Journal System (ArvyaX) 🚀
 
-A professional, production-ready journaling system with real-time AI emotion analysis using Google Gemini.
-
-## Features
-- **Real LLM Integration**: Uses Google Gemini API for deep emotion analysis, keyword extraction, and dynamic summaries.
-- **Secure Data Storage**: AES-256-CBC encryption for sensitive journal entries.
-- **Performance Optimized**: SHA-256 hashing-based caching to avoid redundant LLM calls.
-- **Production-Ready**: Rate limiting, CORS configuration, and modular architecture.
-- **Scalable Design**: Separate backend and frontend directories, deployable on cloud platforms.
-
-## Tech Stack
-- **Backend**: Node.js + Express + SQLite
-- **AI**: Google Gemini API (@google/generative-ai)
-- **Frontend**: React + Vite + Axios
-- **Deployment**: Render (Backend) & Vercel (Frontend)
+A professional, production-ready journaling system designed for nature-immersion sessions. This project features real-time AI emotion analysis using **Google Gemini**, secure data storage with **AES-256 encryption**, and a high-performance modular architecture.
 
 ---
 
-## Local Setup
+## 🔗 Live Demo
+- **Frontend UI**: [https://ai-journal-system.vercel.app](https://ai-journal-system.vercel.app)
+- **Backend API**: [https://ai-journal-system-3xgv.onrender.com](https://ai-journal-system-3xgv.onrender.com)
+
+---
+
+## 📖 Project Overview
+ArvyaX is a full-stack AI-powered journaling system that helps users record their nature session experiences and gain deep mental health insights. It goes beyond simple text storage by using Large Language Models (LLMs) to detect emotions, extract meaningful keywords, and generate personalized summaries.
+
+---
+
+## ✨ Features
+- **Real LLM Emotion Analysis**: Deep analysis using Google Gemini API.
+- **Secure Data Storage**: Industry-standard AES-256-CBC encryption for journal text.
+- **High Performance**: SHA-256 hashing-based caching to minimize LLM costs and latency.
+- **Production-Ready**: Rate limiting, CORS protection, and global error handling.
+- **Mental Health Trends**: Aggregate insights (Top emotions, common ambience, recent keywords).
+- **Clean UI**: Modern, responsive React interface.
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React.js (Vite), Axios, CSS3
+- **Backend**: Node.js, Express.js
+- **Database**: SQLite (Production-optimized)
+- **AI/LLM**: Google Gemini API (@google/generative-ai)
+- **Security**: Crypto (AES), Express-Rate-Limit, Dotenv
+
+---
+
+## 📂 Project Folder Structure
+```text
+ai-journal-system
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/       # Database configuration
+│   │   ├── controllers/  # Business logic
+│   │   ├── routes/       # API Route definitions
+│   │   ├── services/     # External LLM/AI services
+│   │   └── utils/        # Encryption & Sentiment helpers
+│   ├── index.js          # Entry point
+│   └── .env              # Backend secrets
+│
+├── frontend/
+│   ├── src/
+│   │   ├── assets/       # Static assets
+│   │   └── App.jsx       # Main UI component
+│   ├── .env              # Frontend API URL
+│   └── vite.config.js    # Vite configuration
+│
+├── README.md             # Project documentation
+└── ARCHITECTURE.md       # Scalability & Design decisions
+```
+
+---
+
+## 🚀 Local Setup Instructions
 
 ### 1. Prerequisites
 - Node.js (v18+)
-- A Google Gemini API Key (Get it from [Google AI Studio](https://aistudio.google.com/))
+- Google Gemini API Key ([Get it here](https://aistudio.google.com/))
 
 ### 2. Backend Setup
 ```bash
 cd backend
 npm install
-# Create a .env file based on the example provided in the code
-# Add your GEMINI_API_KEY
+# Create .env file
+touch .env
+```
+**Add to backend/.env:**
+```env
+PORT=3001
+ENCRYPTION_KEY=your_secret_32_char_key
+DB_PATH=./journal.db
+IV_LENGTH=16
+GEMINI_API_KEY=your_gemini_api_key
+FRONTEND_URL=http://localhost:5173
+```
+```bash
 npm run dev
 ```
 
@@ -36,41 +91,105 @@ npm run dev
 ```bash
 cd frontend
 npm install
-# Ensure .env has the correct VITE_API_BASE_URL (default: http://localhost:3001/api)
+# Create .env file
+touch .env
+```
+**Add to frontend/.env:**
+```env
+VITE_API_BASE_URL=http://localhost:3001/api
+```
+```bash
 npm run dev
 ```
 
 ---
 
-## Deployment Instructions (FREE)
+## 🔌 API Endpoints
 
-### Backend (Render)
-1. Push your code to a GitHub repository.
-2. Create a new **Web Service** on Render.
-3. Connect your repository.
-4. Set **Build Command**: `npm install`
-5. Set **Start Command**: `npm start`
-6. **Important**: Add Environment Variables in Render dashboard:
-   - `GEMINI_API_KEY`: Your real API key.
-   - `ENCRYPTION_KEY`: A random strong string.
-   - `FRONTEND_URL`: Your Vercel app URL (after deploying frontend).
+### 1. Create Journal Entry
+- **Endpoint**: `POST /api/journal`
+- **Request Body**:
+```json
+{
+  "userId": "123",
+  "ambience": "forest",
+  "text": "I felt calm today after listening to the rain"
+}
+```
+- **Response**:
+```json
+{
+  "id": 1,
+  "message": "Entry stored securely"
+}
+```
 
-### Frontend (Vercel)
-1. Push your code to GitHub.
-2. Import project into Vercel.
-3. Set **Framework Preset**: `Vite`.
-4. Set **Environment Variables**:
-   - `VITE_API_BASE_URL`: Your Render backend URL (e.g., `https://your-app.onrender.com/api`).
-5. Deploy!
+### 2. LLM Emotion Analysis
+- **Endpoint**: `POST /api/journal/analyze`
+- **Request Body**:
+```json
+{
+  "text": "I felt calm today after listening to the rain"
+}
+```
+- **Response**:
+```json
+{
+  "emotion": "calm",
+  "keywords": ["rain", "nature", "peace"],
+  "summary": "User experienced relaxation during the forest session"
+}
+```
+
+### 3. Get User Insights
+- **Endpoint**: `GET /api/journal/insights/:userId`
+- **Response**:
+```json
+{
+  "totalEntries": 5,
+  "topEmotion": "calm",
+  "mostUsedAmbience": "forest",
+  "recentKeywords": ["rain", "trees", "peace"]
+}
+```
 
 ---
 
-## Assignment Requirements Check
-- [x] Journal Entry API (`POST /api/journal`)
-- [x] Get Entries API (`GET /api/journal/:userId`)
-- [x] **Real LLM** Analysis API (`POST /api/journal/analyze`)
-- [x] Insights API (`GET /api/journal/insights/:userId`)
-- [x] Minimal Frontend for writing, viewing, and analysis.
-- [x] Caching results.
-- [x] Rate limiting.
-- [x] Proper documentation (README & ARCHITECTURE).
+## ☁️ Deployment Guide (FREE)
+
+### Backend (Render)
+1. Deploy `backend/` as a **Web Service**.
+2. Add Environment Variables from your `.env`.
+3. Set Build Command: `npm install`.
+4. Set Start Command: `npm start`.
+
+### Frontend (Vercel)
+1. Import your repo and set `frontend/` as the root directory.
+2. Add `VITE_API_BASE_URL` pointing to your Render URL.
+3. Deploy!
+
+---
+
+## ✅ Assignment Requirements Checklist
+- [x] **Journal Entry API**: Securely stores encrypted text.
+- [x] **Real LLM Integration**: Uses Google Gemini for analysis.
+- [x] **Caching**: SHA-256 hashing to avoid redundant API calls.
+- [x] **Rate Limiting**: Protects analysis endpoints.
+- [x] **Insights API**: Provides aggregate trends.
+- [x] **Modular Structure**: Industry-standard folder organization.
+- [x] **Documentation**: Comprehensive README & ARCHITECTURE files.
+
+---
+
+## 🤝 Contribution Guidelines
+Contributions are welcome! Please follow these steps:
+1. Fork the project.
+2. Create a feature branch (`git checkout -b feature/NewFeature`).
+3. Commit your changes (`git commit -m 'Add NewFeature'`).
+4. Push to the branch (`git push origin feature/NewFeature`).
+5. Open a Pull Request.
+
+---
+
+## 📜 License
+Distributed under the MIT License. See `LICENSE` for more information.
